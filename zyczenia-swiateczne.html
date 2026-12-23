@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesołych Świąt – Dział IT, Zdrowit S.A.</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0c1a30}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;cursor:pointer;
+    background:linear-gradient(#081426 0%,#12284a 55%,#2b4a6e 100%)}
+</style>
+</head>
+<body>
+<canvas id="c" role="img"></canvas>
+<script>const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACVCAYAAAC6lQNMAAAa90lEQVR4Xu3dV48s3VUG4PU5kHPO0eQMxkSTMcggsEAIISFxxx/gN/AbuOOCKEQUBoxtTLABY6LJBmyCyclkB2z8oae936OaOT3Tqfbuqp5+pVL3OWfOdPWud6+81n7iySefrCvqiap6elW9fbueVlVPraqnbHn9v6p6a7u8d725qt5UVf/b3vu7Bw0LeEVt1uG9q+oDq+qDq+pd2vWOVY+ud24/h0Svb9cbqup/qurfqurvq+pvq+p17e8eNB4asSKZkOg9quo9G6H8+X0n7xHqHZr0ervJq/WKdCKhvH9jVf13I9e/tFdE+/eq+odGNv/u5x4MHgqxEMrl+yLUx7XrY6rqE6vqoxrJkOhUkGAI9qdV9fKqellVvbaq3tLUJ9vj4u2PJx6IjUUyfUhVfWZVfXJ7/z5V9e6NaO/abCx21alAINLpPxrBqMjXNKL9USPZP536IUvHJROLKmMXIRWJ9AlV9QVV9WmNTHNIp31AOv11I9ZvVtWrqurVVfXPVfWfzei/OAl2ycRihH98VX1pVX1KI9e7NWOcSqQaR4G3GFuMBPuLqnpBVf1WVf1ds9UuCpdoY5FQSPWsqvqsRip/fq8zPjnS0YXYLo4CtfsBVfWKqvqrpjYvBpdELBLIw2JLfUlVPbeqPrv93ZKQUIbQBidC7OxXmk2WGNnqcSnEEsgkqRDp86rqC6vqQxdIqimsPUn6vHavH95UI+klALtqu2vtxCKlkOqDmnH+lY1cPL+RNtQxcH+80k9tTob3ifgLtLLJEGyVWDuxqD7eHwP9q6vqk6o2YYSlk+o2qG/xtfdr0uuHW2CV0b9KrJlYyJPY1LPbzkcqNsva4J4Z92wuUuq/WnD1d9eqEtdKLOovD+KbW/ScvbJm2Ci8Rd9L/A3BRO+ljlaX1F4rsXhWn9tUoJQMw/1S8E5V9REtmCuAKi30l2v7cmsklvSLSPoXNXJx2+dIxSwFynckxQV1SSqpIapRUns1kmuNxProFk5gV33shZFqCp4ulfiPzUP89VZFsQqsiVjulQf46U0Fsqn8+VLB1qLiZRDUf6mQ+Ju1lN+siVhqpN6/pWkEQKmMS4fnYyOpmGBrsblWUde1JmIJLQiAUoVsqrXFqo5FvMUvbh7iKkpuuO1Lh3vkKUl5MNg/7ILtqrtAJX5Oq9bgES9eIKyBWBZRRFq152e09w8NyCRNpQyI5GYWLBprIBbPSOWnAr1Uej40JHVlc5HabM1FY+nEYl8gFs9Isnbp99sbH1lVX97quBZtYy79QfH8ZP3ZVXbpJQVCjwFb6xltLWy4xT6/pRuBSCVexcaiBkdCPZRIN1dfm9cUCC7ONNo75cTIJ1oTr+JaiyytWTqxlO6KriPVaNHvgWlIFTuSTplCeTHpIUA7eg2RmQSXTxR6uE36RWD0ohwKO1MpCbE/Agik2UEXjUg3Umk2RbAp0gGE8FQ0b00KhhTpDcRSHYtYr1xq1/XSiUViIRZ3uyeoPOUpyKRz5kXtVUczVXgXJItJ1K9qDgZVpbaq57qmrl9cb7HZh54LMAdIAGK/d9yGpPrVdv1aa41XVbCrmkDVgZopkk1Ll5Z6nUHuuRfS3SOehcgM+MXZWUslVqa8sGW0bfW8T6pOA8NLW7fMHx/ACKXD/9ouOTxSj3pkf3noPbxYtmbWhSQnIW+r6rOj5wM7Be7LopFUvcU9m+r3W5KXbXUsdDuTcnKZbEMxpx7EAutjbWw69784Yi01DsKVF2oYUb9OWv1hGz90iofl/yIW1aiNXqlLT9hwpOMiS4eWTqwRi0bSUH+mxJyCxL3+vBGrtxRBLCpxxBodjKUSi6gfJbF4fqo0T5FWAXKxuRjx93mTc4CajY21OCzVxgIPibemeZNqtEPdbyLec9kvjHcqbC4iJKA61++7C9ZCfG+EuXAwlkos0sMDYkyTXES+11xsC9J2jmg8T47amsNltxl4h3P9vvsQqd47FHMUzkmsDPEgiVyZyBLpBH/WRi8iUYiUqDeyaVBNxFvMy98dOvdq7gl7sbV6g8QmrRArHrQ15TRkjOXZMIJYma8QVeYzo9IyPFbMx3uviV77eVLL/CiByFwZmEF6SWuIzHPxvefmI1emHx9KsjUh62q9JOltMN+b+WDdEMxaJZEu5paE+q7A78kYQSxfluqS3xIttgAIoB9QSoSdYPfdviwclZjF8N6VHjuZfaECMSg5Mz8vMCl+pIlVX573vuMcKnNpsC5Urs3zzJZWUlJjjZCI1GI/cibYqbxVFy+Yw9KVXD2I5SFSVxlyESIhUwiFVPKAfmZf45OKsQPtRAsTYlksC8ezyyhsrwbM+hlkRmDBxEsiGGKQTNbFBtLNoxgyjo9/RyxrkSmCOqrlQ3mt1lB1hJGVCDqrs9GDWCQPyUFimAJjZhUJElU4lUyHPOjYZOwJ4l9VgcW0gMhmAf+gRdB/rr36GZ092vGpztH1Uz1BKkXy2DhTtZ8J0cwC2sKG1i9AmiERogkKm+hs6JuNiYSzYS5iIQ2VpnwEiYhkdo+dRGKRFnPFzEKwabjBZyMcScmgdx+i34z/32ji32BZtfMpw5nru58LifQnd7jNnsyaT9cq64RwbDNSzjRn6yVQzNQ4uXfx1MWN2kMcNhTp8BXtwY6c+WkBkQuRGfEaDhBJpcJL2s7Uom63WmQlJyRY7zxkT1Bd4m85CGFfR8X3939cZmCYJM1GVd2BD9QlFWmtjrbDTiUW+4iEMp5Rkb8bZTuNLiOeIt6SOinSi5T6nar6+VbBIJf3NW2n9ixv6Y3E+kgdpscxmySCwahy4RpNKzbjLzeyscWOwjHEmg6R1Y7kZtgwyEXMzhURPwXxEO1K5CE9hTMsGGKxLRi+7t2unzuW1RtUldymK+GGY3KGeZbWx1qR5IQCae73/l4z9pH4oJmoxxArPW6fX1Xf0Pr9eHlE8SHG+Ai4HzuZXUVN8hBfXFXPr6o/aUY/w3WOqPsoxBvk9TK4bWZa4hhiTZFhdmwuBLNWL6zajK08eITSIcTykKg+hrlx13Qzr4wI3TdkcC4kKGtGqY3BHmNXKEFmUxy8I88ImyAhg3jHvs8xqvA24k2SWLx6ZENc9pf12nu64L7EygeSTMIH39K8Pm7umkAtumdhCCL/+5tKJAUOEvVnhHu1GWQkhBHmkFa3gRekVkyJRPTFBXmNO9dq3xCAXe6BfF1VfWMjlRjJGkFlcDKeU1Xf0Yz7NcW3EIvEosI5TjZ7L5CECMbZ+fbm7SPZTpNnH4nll9jpAmzceOoPk5dgpB8D901acTwYrQx5amQNQ/upbHYVySE4ypvrOdQXP6yVuCC163Pdg+DqvaPCdxELqVw6T6g/r2yqfSXdkpHEdwb3r2GmOm8whYScJRNoBKB7g53F+fn6JlB0JN1rl+4iFhIx4kgq3gJJdQmkgmyanWJ9QZBAFmcSHKWixOlGNPPGcWNCmNNFFQtAy2xsxV3ESuAMS5344Jf5IlecB4xlEoKk4KF5PkIoVPkc3uA+YEIIxhonJSrPQ0yH0GMR+rukj5sVVhD0lKbx/orzwUOUZpHPk0UQNvFsqPPRQC4Tq2kxWQ1a7DFsk1jJu7GnxKrk3kaI2yvuhiyBKDjjWQYBsaSs9s0PzgleNU8UqQRpld1wJG4EmbcRi8hj0JpMbFecGtG94nR4gL/YqjQU9SGVWNw57UOeIhXtIE8qmlR9FN/apgqFFuT+2FcIdinG+hrBdiGllLVw8bn+BpAIMZyTVMBT5JEKQyHZjfDTlDRJSKqjokPlikirc3+BhwqkYiSzq5Rfs7FyYPqIcUm7kKNZSFAG/Q2uTImVHBr2IdYSbv4hQyCUWy+fSd3IFDBNZECWkptl70nxIdeN+rYpsRKNpr+FFs7hcVzxtuI69ooYkRJrDSOMZWXeJBZSLcU8yUglWk56SVxtg+kNchuxzw/1GsFzxW4glkSvitfvaz8eR2ppscRpcQJpqor4MWIRZdzYnknNK+5HjPUfrdqcrkqLKPV23Imk/1Lt3TTPiHFtkHADyYVYormjbKt0DMt/udJQObqaMxWkc8H96xqiwg4hQqLrPMCfae1sPPQcR8zeuu/3pfuJUZ1G4My56A2kZ5tnZPpb08yZIV6+yKjTSu1OCVUPgOfD6xFoY1+MrOgUyZ7zxHipF72O33VE7b/vro3tNW0N5AS/t1W83kcq/8Z8SecNW4zNIywxov/AZ+MOoSSY/nrEms60HHWkCBJJqIomI5UAmwUVYfZgRhJLw8CchX7uXSmvistDjWxEIrkR3XPxZ5ttnxIlRr3YEsGgrl8rlzAASdJ7EK77SzUrO+u1Kdn1wQKioxKadiSP58eb95MSjJ2ViR0w92f6fchhoxyiCmF6LwiamV2H/B4/q5cSyXROPbepqBHPVsAUkV83lVhKXHt/OHtGSa1ev59uUWUPYaSEGom5SHvI78koAh08v93CE2wftVs9iwJBtQUh9UrEIq4ZiCMK+NhUgn1KP8xTv6IfUmbjGcuikGC9icUB3Ey9ycwpBteIQ3/YVT/Wcl9XjIFhKbxMucbe4ATyEJ+egWYh1iG6/BBk0p0SC8Y6yXXFGFCJnCNFed4f3Ta/B+JAPDUSK0PP9vE+jgEbypfi4SDVyUMnrtgbiGTtearWXkijFySiN5GF6fjFnpUM3GZfCrEOMUSvmA8ZwtazaURAlpB6yihikVi+mOtKrPOApJKDnHXA2i1QhZs881QVYlovG+uKh4HYWE9LZPgqRa6YA4/yvIiVSDHdeyXYFadA7GyTdw2xZON72j8+h+69dvucD0wdNXc9syvsOB7oW6bEylzwHhDGEDgT/b3U8dhLBbs544ikXHq2jNF6m1hZiJXpcL1ydpmkrF7bzukVL7vicXjGkVa9Z5lRgzTfRmLltHYdIb1srPT+S4aaAeH1ijGg/rRoaTzuXS9/g1jTg4V6EQuQWAWFaYC+5DW00R/W2CZW3qw6uDcQSwXLm9k7JFZOKOiZRwLEMgtCFF5yNPmrK+aHZ6vGzqxYHT4mxfQGUimcfJMPRyZ/UCc1x2GQ94FYZsTr6FAIp4LUZDqVozyKnlHhkTjHiCQawfNM9Juhrt9Pj6hRVCNKlD1TtflvcCMeppmW6rR7Eyseii9LHTpuQ7WjgrSc79LLgRgJD7m3PTNFbFiblupT886WRay0840ADbQ53SISy9AJf4lxvc8ZtgjqsjfJylYYZkdRjyQXou9SyRwN5c3mGhC/FpKoF6M51OM0QEyN+Fx17ymso35GDv/NsTOK7RT22bjqz/25NwgkkQUcovneaBEY7JKTaqX8g2rSERNmfIZyWRekxpsBeB+x3C/p9iNtAgtyqev+2raIu6YU3sZ3RnzvQeh9IE6km9zg3BEG8xLgmbGZXZtau+lDQC5FeGIdj1qlB4Iks+sSArkLita0bFGh1M23tek4VICHemhnTM9I9EMBTeNABppvgymxqBTGNJWiI3p0OCAG713EoCLtDF/AHE47w/AvwzJysuoxOJSIV9wEDaLODndIrA2mi8q+0ujAkF/iaGoSlYPhsCVDyMwzQCpdIdcc5PmAWMJVL2+9oo8Ri43BXmHIUonE2xKQVnwqUCMGiaXL1wCTzB8/1K66Yh4w2gkiniBnSvnzY8TyQ0QaUmEfCbYEJDOgy+R7mtf6Ze0ggyVMtnvIYJo41VbXN8dPIcNjxAoyl4n0Ytf0TPPsA24sFe3meZJCE0ZZbp3We8Uw8NzZ5YSQkM2NWvpthivmeYhUIrf+nAFLN0+KmhVFknLjqb+RQb8rtsNzIYQY7cyUGyGibcSSWknHsm7lnu1Cu8Du42kILZCcDjNAqtEe6xWPg637C5MY4A3Nts3ozXwnaRZRW4nMnKE8GgxCoQXkIqkcEPVouNcVZwHTRDDdZv+l5hE+ptXu8qboS5N6BSDZNAKPkpgjYz4IbgiZ0AJ7ymld5xqaf8XbMI1ZyfPa9Ftt8PvcdP+BK+mwSNa//B4JNiLdw2mggsWtXt3OSSStRhL7ipuIvcs8MhvVKMtHXTm3sYtYbC2slC4xm1QlotdDE72HApEF3ZTUuHnSytX7c+cAteAh2BzeX8JmSMMxQ92B7S4xq63SCnYFFv1CD9nYIbXMKhJILh03PQ1obiwvUO6JGlQgqL6o52fOhYzTZouQutZs7WAasXN/oh3W7vncW4Gyi1gRdaQHm8s4HEQTR7oxMH5m2A0+z2fl6JVd97oUpHDyJ1v2QobARlxjsptgQSqO3Eubwa4sZmd8c9+HlXSPxZKz45lJVpNeadOfE6ku5TAoPdE2thZ4GFT4D7UjS0hb5kMOEV2D1I2h7rmLV3GgfqB9r0fR9fuwL7HATqSa2Fw+UALY/HFlNnOdYkFCZjKN/JMDOJMPXAvYgdSfzSciTdqrFSPlkWwpx5XcB5tDrpjW+Kn2zDcFfPs+hEOI5aGzG3hq4hgBb80oZpWnpxqqMRI5DTIAOYt4LuKOgDVIy1UeDk9aLtYZkEYpjqjqPBYp+hRVZ6Qzf0hgf783DiFWYIHYQKYeCwV8U2vpUmN9KrFIK6QlGb1X2qu8dk32CVVHMj2vbUTfgZSXIrNhnEzKu14qzN3nrJFUvED3fPBMrWOIlTIW5MLqn23SRfWB2nMpl2PnxSexyQO1q9VZUR1rsUsCAWVeLElONZJYUiAvbvlX76l4/+57njOMkuoRGsIzFKcSVfeeJ3hU59QxxAqQgKhn2NHFouIOadQcacGog5QK70uMqEIGov/fc8rgCFB7YoBKvUWq1embbe/Bsbv0/HGCqHxrlSra3kCm9BgkN8wedIaPAgTmzkk4hVhT0L9EPUnDNXUiAttL6bCdu6+NFLL6PaTeGgzdXSCNqHMd4IhGWklVIZiSEyaEdbJeNtOIuBcjnOftPtRTcZRoH5kWXuDJmItYdDBdnHNgGHsuolQrkh2LKAz8tJdt++wQyxf3c5dALIhaF3Ygwah4KRFlSSR+Olz8u7UiwbJW1uDY5xSzxXpm8ItNy4ZlS7GhXIQC2/beoOchOPaG74IvIhRBP9sBPApVnsQ9+8ul3Ytxu61QL24u8RxVeCmw1ghFQj2jdSiTFIjFuBcjtAkFhK2ThhavyHZsF7PngUjsJzVTqkU4XJ6NzIZ/y8lrs5EK5iYWxBh0w2wwO4U0y6FMIrg8JbuY2GdHubz3f5CSOGazXYrECnL0m++bCcPMBCQi4W1KD1thIzUlFsaUIL1ur5XfkW5rpKA1XDZlDnqy/taShPIMSKV43bNKqNvoQazbYH+56O/Aoti9qZhAMu/djx1lwSxkzyFh5wZ15+JFc1aQgAQjSdg9DGhxpAgAUstFkrusWSSZEJDfYZ0zndrvo2IRC2GHVgKPINY2WAiLEI9EnCpekYXhVaY64CHARkIWkouh/6xWTy6kgxjWJORBEuuGNDw5hPJvpJbLe1f6MM9yCNa5iJVFuCvwRlXuarWfC9bg1MDuFNTdofnTqYpMhWxq0qgw1QRMikh/7011oc6kWlyLwrmItQuIZ5ceHPE9AtaAap5jdkPGBMwR1HVfCOd3cXaoslzsWCqTROOJX4m1JxDKLh3RyMEwJiGjbk6F30etzbFpc0r8NtgM1qf36KmjMKcKmBMh1t7Z9BOAVCTCHI5CRjRRZ3MQ6z4glM1H0i4OSyUW+2IuCbILjOW5SnMQi+OhjLp3b4A1uhLrQNiNGR/ZG4ggaJnSn2ORxLPCRFfv1EzWaIRUPxi9xfWxYDswTOMZ9sz+k1h2vxQLr+vYk0jFlUTUlcTILvQM7jLemQs235VYByCHN3Kn5dPkz3o9KDE0+TuVGYxugVqpD597ZxdKA9UnyKmhF6FS8TqHV3gX3BNPMIdaDg187oulSqwU8QsCSgWlLqsXSBtl1kmW6/BFmgQebz+8DOlFSoa/smP/39xRa7pvmdAxsOmUOwsxLPZgraUSK0As0oO66j1dJoa3+RC6v0ksEpNKvj0rjGFOUiEiaSd57HXuYOs2IJbNJkW2yFADrIFYMvFSHCOQUhUVGbxSKofndbveOwc+ShCnhqqnHTgFYil5Ua0wIoB8FJZOLFIDsfZqOZoRiMPLoyK3jc2czks9NH1zKhALqSTrRwSQj8LSiUVaqCWiEqkjEmUU7ot6nwtyhCkKlJxepOEOSw2QBiQVQ9UOtaCzFqOtEOw9a2FNkOxKrBNgAVVYKvJf7EIOAoP9Jc2xWDSWLrGA1FL4JnCZ2M1DQ/KC7E3VpZvTH5aMpdtYYFGJf2UiXnlf2vofEkTXDRvW4aPVbvEmwRqIlU4TsZsXtRDJQyOWsIdeAaXLRzWQjsYaVGHAOzRMlTrYHGg9erHOhEirl7XvvgqsiVgClhoMGPGug4ZUrBSkE/WXo++WcqjDTqxBFQZpElCFkNYx1QQjY1sjwWnJqE4d08Iti6xk2IY1ESsgrQROJX/TEtUz6Xsu5PgZ4QVqcLFR9kshFsll976gGbLptetdsTkKaY0zOOT5rf0dqXaV8CwKa5RYFlh6xwwn+TzqUNe0gRujEsG9kNkVKjqovxc2SbUqUsGajPcpRODtYm3o391mOvEUV+GK34Ocdf2DrQt6VG/l7FijxAqQi0r0MHLUsE7i2F5rQuZcyDCQVFJY4narDak88eSTq5Oyt8FwVxOlgeFbWzWn6TZrMugllZXBOI9RIDSjMlf7cC6BWKBEGLk0MSgKfHazvVR1Lhlic6bMkFAIZVaV1M3qjPXbWLMqnIInpYxYrbpXD4Z6YUOKc2XgyBKQFBVSIZHgp9mkLqrvIio4LkViBdSfxgvdzc9sMz6NaFSTPken8xxQToxUpBR7yqXUWDB0tarvUiVWkAl2HhySeZX60Zmsjp1q1N41WoJlRr5S6zRCmE7MWDemcZFt8qfg0iTWFCkt1k1j5KIWLbaXDhzqceTseKqaLWUsJHVtoFoOcboI1feYR3UBXuF9QC5BU1JKADUzPgVUTdIjyUTu547aU3dSMrw9VRk8vsz/NNcKyS7GntqGSyfWbYRkpJbOZXaYyTCZSU9F6tDJ8DSvaU5N+CIz0kOMdPGQSpkDKpeJPAoTpwdyU8urjU0dgodGrKl6pA5JK4Y+cpFo7DBX5nsiWYbvUp2IhjwZQqsCIaMbGd9sKKU97CglLmw8/54ZC0h1MQb6variwlXhPjC1GJFE7xHMxS7z9yRYLsRCzIxwFM5ArKmUEtgkqYQ8hg+UXRL+H2f4XPs6zkZiAAAAAElFTkSuQmCC",NAPIS={w:624.5,cap:74.5,d:"M1.1 0V-12.5L35 -61H3.1V-74.5H54.6V-62L20.8 -13.5H55.6V0ZM87.9 1.2Q79.9 1.2 73.6 -2.6Q67.3 -6.4 63.7 -12.9Q60 -19.4 60 -27.3Q60 -35.3 63.7 -41.8Q67.4 -48.2 73.7 -52Q80 -55.8 87.8 -55.8Q93.8 -55.8 98.5 -53.6Q103.1 -51.3 105.8 -47.2L103.5 -44.2V-75.7H118.5V0H104.5V-10L105.9 -6.9Q103.1 -2.9 98.3 -0.9Q93.5 1.2 87.9 1.2ZM89.7 -12.3Q93.8 -12.3 96.9 -14.2Q100 -16.1 101.8 -19.5Q103.5 -22.9 103.5 -27.3Q103.5 -31.7 101.8 -35.1Q100 -38.5 96.9 -40.4Q93.8 -42.3 89.7 -42.3Q85.6 -42.3 82.4 -40.4Q79.1 -38.4 77.3 -35.1Q75.5 -31.7 75.5 -27.3Q75.5 -22.9 77.3 -19.5Q79.1 -16.1 82.4 -14.2Q85.6 -12.3 89.7 -12.3ZM129.5 0V-54.6H143.5V-41.5L142.5 -43.4Q144.3 -50.3 148.4 -52.8Q152.6 -55.2 158.3 -55.2H161.5V-42.2H156.8Q151.3 -42.2 147.9 -38.9Q144.5 -35.5 144.5 -29.4V0ZM195.2 1.2Q187.1 1.2 180.4 -2.5Q173.8 -6.2 169.8 -12.7Q165.9 -19.1 165.9 -27.3Q165.9 -35.6 169.8 -42Q173.8 -48.4 180.4 -52.1Q187.1 -55.8 195.2 -55.8Q203.3 -55.8 209.9 -52.1Q216.5 -48.4 220.4 -42Q224.4 -35.6 224.4 -27.3Q224.4 -19.1 220.4 -12.7Q216.5 -6.2 209.9 -2.5Q203.3 1.2 195.2 1.2ZM195.2 -12.3Q199.3 -12.3 202.4 -14.2Q205.4 -16.1 207.2 -19.5Q208.9 -22.9 208.9 -27.3Q208.9 -31.7 207.2 -35.1Q205.4 -38.4 202.4 -40.4Q199.3 -42.3 195.2 -42.3Q191.1 -42.3 188 -40.4Q184.9 -38.4 183.2 -35.1Q181.4 -31.7 181.4 -27.3Q181.4 -22.9 183.2 -19.5Q184.9 -16.1 188 -14.2Q191.1 -12.3 195.2 -12.3ZM247.6 0 228.8 -54.6H244.3L257.5 -15.2L252.1 -15.3L266.8 -54.6H279.8L294.4 -15.3L289 -15.2L302.2 -54.6H317.8L298.9 0H285.9L270.7 -42.2H275.9L260.6 0ZM324.4 0V-54.6H339.4V0ZM324.4 -59.5V-74.5H339.4V-59.5ZM376.7 0.6Q366.8 0.6 361.3 -4.8Q355.9 -10.1 355.9 -19.7V-41.6H346.7V-54.6H347.2Q351.4 -54.6 353.6 -56.7Q355.9 -58.8 355.9 -63V-67H370.9V-54.6H383.7V-41.6H370.9V-20.7Q370.9 -17.9 371.9 -16.1Q372.9 -14.2 375 -13.3Q377.1 -12.4 380.2 -12.4Q380.9 -12.4 381.8 -12.5Q382.7 -12.6 383.7 -12.7V0Q382.2 0.2 380.3 0.4Q378.4 0.6 376.7 0.6ZM438.7 1.2Q431.7 1.2 425.5 -1.4Q419.4 -3.9 414.9 -8.6Q410.5 -13.3 408.3 -19.7L421 -25.4Q423.8 -19.3 428.8 -15.8Q433.7 -12.3 439.7 -12.3Q442.9 -12.3 445.2 -13.3Q447.5 -14.3 448.8 -16.1Q450.1 -17.8 450.1 -20.2Q450.1 -22.8 448.5 -24.6Q446.9 -26.5 443.5 -27.6L428.9 -32.4Q420 -35.3 415.5 -40.7Q411 -46 411 -53.5Q411 -60.1 414.2 -65.1Q417.5 -70.1 423.4 -72.9Q429.2 -75.7 436.8 -75.7Q443.5 -75.7 449.2 -73.4Q454.9 -71.1 459 -66.9Q463.2 -62.7 465.3 -56.8L452.7 -51.1Q450.6 -56.3 446.4 -59.2Q442.2 -62.2 436.8 -62.2Q433.7 -62.2 431.3 -61.2Q428.9 -60.2 427.6 -58.4Q426.3 -56.5 426.3 -54.1Q426.3 -51.5 428 -49.5Q429.7 -47.6 433.1 -46.5L447.4 -41.9Q456.4 -39 460.9 -33.8Q465.3 -28.6 465.3 -21.1Q465.3 -14.6 461.9 -9.6Q458.5 -4.5 452.6 -1.6Q446.6 1.2 438.7 1.2ZM482.6 0V-15H497.6V0ZM511.6 0 536.8 -74.5H557.4L582.6 0H565.7L560.7 -15.2H533.4L528.4 0ZM537.7 -28.7H556.4L545 -63.9H549.2ZM596.6 0V-15H611.6V0Z"};</script>
+<script>
+/* ====== USTAWIENIA – tu zmienisz treść ====== */
+const ZYCZENIA = ["Wesołych Świąt", "i szczęśliwego Nowego Roku!", "życzy Dział IT"]; // pierwsza linia jest największa
+const CZAS_PISANIA = 26;   // sekundy
+const ILOSC_SNIEGU = 1;    // 0.5 = mniej, 2 = więcej
+/* ============================================ */
+
+/* Pismo jednokreskowe: [szerokość, ścieżka]. Linia bazowa y=20, wielkie litery od y=0. */
+const G = {
+a:[12,"M10 10C7 6 0 8 0 14.5C0 21 8 21.5 10 15M10 8.5V17Q10 20 12.5 19.5"],
+b:[10,"M0 0V20M0 12C3 6.5 10 7.5 10 14C10 21 2.5 21.5 0 17"],
+c:[9.5,"M9.5 10.5C6 6 0 8.5 0 14.2C0 20.5 6 21.5 9.8 17.8"],
+d:[10,"M10 10.5C7 6 0 8 0 14.5C0 21 8 21.5 10 16M10 0V20"],
+e:[10,"M0.3 14H10C10 6 0 6 0 14.2C0 21 7 21.5 10 17.5"],
+f:[7,"M8 1.5C4.5 -1 3 1.5 3 5V20M0 8.5H7"],
+g:[10,"M10 10.5C7 6 0 8 0 14C0 20.5 8 20.5 10 15M10 8.5V22C10 28.5 3 28.5 0.5 25.5"],
+h:[9,"M0 0V20M0 13C2.5 6.5 9 6.5 9 12.5V20"],
+i:[2,"M1 8.5V20M1.2 2.6L1 4.6"],
+j:[3,"M3 8.5V23C3 27 0 27.5 -1.5 26M3 3.4L3.3 4.4"],
+k:[8.5,"M0 0V20M8 8.5L0 15M2.8 12.8L9 20"],
+l:[3.5,"M1 0V17Q1 20 3.5 19.6"],
+"ł":[4.5,"M1.5 0V17Q1.5 20 4 19.6M-1.5 12.5L5 7.5"],
+m:[14,"M0 8.5V20M0 12.5C2 7 7 7 7 12.5V20M7 12.5C9 7 14 7 14 12.5V20"],
+n:[9,"M0 8.5V20M0 13C2.5 6.5 9 6.5 9 12.5V20"],
+o:[10,"M5.2 8C-1.7 8 -1.7 20.2 5 20.2C11.8 20.2 11.8 8 5.2 8"],
+p:[10,"M0 8.5V28M0 12C3 6.5 10 7.5 10 14C10 21 2.5 21.5 0 17"],
+q:[10,"M10 10.5C7 6 0 8 0 14C0 20.5 8 20.5 10 15M10 8.5V28"],
+r:[6.5,"M0 8.5V20M0 13.5C1.5 9 4 7.5 7 9"],
+s:[8.6,"M8 9.8C5.5 7 0.8 7.6 0.8 11C0.8 14.6 8.6 13.2 8.6 17C8.6 21 2.5 21 0 18"],
+t:[7.5,"M3 2.5V16.5C3 20 5.5 20.6 8 19M0 8.5H7.5"],
+u:[9,"M0 8.5V15C0 21.5 7 21.5 9 15.5M9 8.5V20"],
+v:[9.4,"M0 8.5L4.7 20L9.4 8.5"],
+w:[15,"M0 8.5L3.6 20L7.5 10L11.4 20L15 8.5"],
+x:[9,"M0 8.5L9 20M9 8.5L0 20"],
+y:[10,"M0 8.5L5 19.5M10 8.5L4 23.5C3 26.5 1.5 27.5 -1 26.8"],
+z:[9.5,"M0.5 8.5H9L0 20H9.5"],
+A:[15,"M0 20L7.5 0L15 20M2.8 13H12.2"],
+B:[10.5,"M0 20V0C12 -1 12 9.5 0 9.5C14 9.5 14 20.5 0 20"],
+C:[14,"M14 3.5C9 -3 0 1 0 10.2C0 20 9 23 14.3 16.5"],
+D:[13.5,"M0 0V20C18 20 18 0 0 0"],
+E:[11,"M11 0H0V20H11.5M0 9.5H9"],
+F:[10,"M11 0H0V20M0 9.5H9"],
+G:[14,"M14 3.5C9 -3 0 1 0 10.2C0 21 14 23 14 11.5H8.5"],
+H:[13,"M0 0V20M13 0V20M0 10H13"],
+I:[2,"M1 0V20"],
+J:[8,"M8 0V14C8 21.5 1 21.5 0 16"],
+K:[12,"M0 0V20M11.5 0L0 12M4 8.5L12 20"],
+L:[10.5,"M0 0V20H10.5"],
+"Ł":[11,"M1 0V20H11.5M-2 13L6 7.5"],
+M:[18,"M0 20L2 0L9 13L16 0L18 20"],
+N:[13,"M0 20V0L13 20V0"],
+O:[15.8,"M8 0C-2.6 0 -2.6 20 7.8 20C18.6 20 18.6 0 8 0"],
+P:[10,"M0 20V0C13 -1 13 11.5 0 11"],
+Q:[15.8,"M8 0C-2.6 0 -2.6 20 7.8 20C18.6 20 18.6 0 8 0M10 15L16 22"],
+R:[11.5,"M0 20V0C13 -1 13 11.5 0 11M4.5 11.2L11.5 20"],
+S:[12,"M11.5 3.5C8 -1.5 1 -0.5 1 5C1 11 12 8.5 12 14.8C12 21.5 3 21.5 0 16.5"],
+T:[14,"M0 0H14M7 0V20"],
+U:[13,"M0 0V13C0 22.5 13 22.5 13 13V0"],
+V:[14,"M0 0L7 20L14 0"],
+W:[20,"M0 0L5 20L10 5L15 20L20 0"],
+X:[13,"M0 0L13 20M13 0L0 20"],
+Y:[13,"M0 0L6.5 10L13 0M6.5 10V20"],
+Z:[13,"M0.5 0H12.5L0 20H13"],
+0:[11,"M5.5 0C-1.8 0 -1.8 20 5.5 20C12.8 20 12.8 0 5.5 0"],
+1:[6,"M0 5L5 0V20"],
+2:[11,"M0.5 5C1 -2 11 -1.5 10.5 5C10 10 3 14 0 20H11.5"],
+3:[10,"M0.5 2.5C4 -2 10 0 9.5 4.5C9 8.5 6 9.2 3.5 9.2C7 9.2 10.5 11 10.3 15C10 21 2.5 21.5 0 17"],
+4:[12,"M8.5 0L0 14H12M8.8 9V20"],
+5:[10.5,"M10 0H1.5L0.8 8.8C5 6 10.8 8.5 10.5 14C10 21 3 21.5 0 17.5"],
+6:[10.5,"M9 0.5C3 2.5 0 8 0 13.5C0 22 10.5 22 10.5 14C10.5 7.5 2 7 0 13"],
+7:[11,"M0 0H11L4 20"],
+8:[10.5,"M9.5 4C9 -1.5 1.5 -1.5 1.5 4.2C1.5 9.8 10.5 9 10.5 15C10.5 21.7 0 21.7 0 15C0 9 9.8 9.5 9.5 4"],
+9:[10.5,"M10.5 7C8.5 12.5 0 12.5 0 6C0 -2 10.5 -2 10.5 6C10.5 12 8 18 3 20"],
+"!":[3,"M2 0L1.5 14M1.3 19L1.5 20"],"?":[9,"M0 4C0.5 -1.5 9 -1.5 9 4.5C9 8.5 4.5 9 4.5 14M4.4 19L4.6 20"],
+".":[2,"M1 19L1.2 20"],",":[2,"M1.6 18.5L0.2 23"],"-":[7,"M0 12H7"],"–":[11,"M0 12H11"],":":[2,"M1 10L1.2 11M1 19L1.2 20"]," ":[7,""]
+};
+(function diacritics(){
+  const acute=(b,n,x,y)=>G[n]=[G[b][0],G[b][1]+`M${x} ${y}L${x+3} ${y-4}`];
+  acute("c","ć",4.5,5.5);acute("n","ń",3.5,5.5);acute("o","ó",4,5.5);acute("s","ś",3.5,5.5);acute("z","ź",3.8,5.5);
+  acute("C","Ć",7,-2.5);acute("N","Ń",5.5,-2.5);acute("O","Ó",7,-2.5);acute("S","Ś",5.5,-2.5);acute("Z","Ź",5.5,-2.5);
+  G["ż"]=[9.5,G.z[1]+"M4.8 3.6L5 4.6"]; G["Ż"]=[13,G.Z[1]+"M6.4 -4.4L6.6 -3.4"];
+  G["ą"]=[12,G.a[1]+"M11 20C8.5 22 8.5 25.5 12 24.6"]; G["ę"]=[10,G.e[1]+"M7 20.2C4.8 22 5 25.5 8.3 24.6"];
+  G["Ą"]=[15,G.A[1]+"M15 20C12.5 22 12.5 25.5 16 24.6"]; G["Ę"]=[11,G.E[1]+"M10 20C7.5 22 7.5 25.5 11 24.6"];
+})();
+
+const cv=document.getElementById("c"), X=cv.getContext("2d");
+cv.setAttribute("aria-label","Mikołaj pisze kredą na niebie: "+ZYCZENIA.join(" ")+". Logo: Zdrowit S.A.");
+const logo=new Image();logo.src=LOGO;const napis=new Path2D(NAPIS.d);let logoBox={x:0,y:0,w:0,h:0};
+const chalkCv=document.createElement("canvas"), C=chalkCv.getContext("2d");
+const santaCv=document.createElement("canvas"), S=santaCv.getContext("2d");
+const TAU=Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const LINE="#f4f1e8";
+let W,H,D,pts=[],prog=0,drawn=0,speed=1,k=1,pen={x:0,y:0},body={x:0,y:0},vx=0;
+let rest={x:0,y:0},flakes=[],dust=[],stars=[],textScale=1,doneT=0,wait=0,last=0,time=0;
+
+/* powtarzalna losowość, by kreda wyglądała tak samo po zmianie rozmiaru okna */
+const rnd=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+
+const cache={};
+function glyphStrokes(ch){
+  if(cache[ch])return cache[ch];
+  const g=G[ch]||G[ch.toLowerCase()]||G[" "];
+  const strokes=(g[1].match(/M[^M]+/g)||[]).map(d=>{
+    const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);
+    const L=p.getTotalLength(),n=Math.max(2,Math.ceil(L/0.5)),a=[];
+    for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);a.push([q.x-(q.y-20)*0.12,q.y])}
+    return a;
+  });
+  return cache[ch]={w:g[0],strokes};
+}
+const GAP=4.2;
+const lineWidth=t=>[...t].reduce((s,c)=>s+glyphStrokes(c).w+GAP,-GAP);
+
+function layout(){
+  const tall=W/H<0.95;
+  let lines=[];
+  ZYCZENIA.forEach((t,i)=>{
+    const f=[1,tall?0.8:0.66,tall?0.6:0.5][Math.min(i,2)];
+    if(!tall||i>1){lines.push({t,f});return}
+    let cur="";
+    t.split(" ").forEach(w=>{
+      if(cur&&(cur+" "+w).length>11&&cur.length>2){lines.push({t:cur,f});cur=w}
+      else cur=cur?cur+" "+w:w;
+    });
+    lines.push({t:cur,f});
+  });
+  const units=lines.reduce((s,l)=>s+l.f*37,0);
+  const s=Math.min(...lines.map(l=>W*0.86/(lineWidth(l.t)*l.f)),H*(tall?0.5:0.54)/units,7);
+  textScale=s;
+  k=clamp(Math.min(H*0.0018,W*0.0021),0.62,2);
+  let y=H*0.31-units*s/2; y=Math.max(y,H*0.06+4*s);
+  pts=[];let id=0,bottom=0;
+  for(const l of lines){
+    const z=s*l.f;let x=(W-lineWidth(l.t)*z)/2;
+    for(const ch of l.t){
+      const g=glyphStrokes(ch);
+      g.strokes.forEach(st=>{
+        const wob=(rnd(id*3+1)-.5)*1.1;id++;
+        st.forEach((p,i)=>{
+          const q={x:x+p[0]*z,y:y+(p[1]+wob)*z,up:i===0,z};
+          const o=pts[pts.length-1];
+          q.d=o?o.d+Math.hypot(q.x-o.x,q.y-o.y)*(q.up?0.45:1):0;
+          pts.push(q);
+        });
+      });
+      x+=(g.w+GAP)*z;
+    }
+    bottom=y+24*z;y+=37*z;
+  }
+  const lw=clamp(W*0.21,170,280),lh=lw/(1.28+NAPIS.w/NAPIS.cap*0.42);  // sygnet + odstęp + napis
+  logoBox={x:(W-lw)/2,y:bottom+lh*0.55,w:lw,h:lh};
+  rest={x:tall?W*0.52:W*0.76,y:0};rest.y=hillY(rest.x)-104*k;
+  speed=pts.length?pts[pts.length-1].d/CZAS_PISANIA:1;
+}
+
+function chalkSeg(a,b,seed){           // ziarnisty ślad kredy
+  const w=Math.max(1.8,b.z*0.95),L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(L*w*0.95));
+  C.strokeStyle="rgba(244,241,232,.42)";C.lineWidth=w*0.72;C.lineCap="round";
+  C.beginPath();C.moveTo(a.x,a.y);C.lineTo(b.x,b.y);C.stroke();
+  C.fillStyle="#fffdf5";
+  for(let i=0;i<n;i++){
+    const s=seed*61+i,t=rnd(s),r=(rnd(s+.3)+rnd(s+.6)-1)*w*0.75,an=rnd(s+.9)*TAU,g=0.5+rnd(s+.2)*1.1;
+    C.globalAlpha=0.3+rnd(s+.5)*0.6;
+    C.fillRect(a.x+(b.x-a.x)*t+Math.cos(an)*r,a.y+(b.y-a.y)*t+Math.sin(an)*r,g,g);
+  }
+  C.globalAlpha=1;
+}
+function drawTo(d){
+  while(drawn<pts.length-1&&pts[drawn+1].d<=d){
+    drawn++;
+    if(!pts[drawn].up)chalkSeg(pts[drawn-1],pts[drawn],drawn);
+  }
+}
+function penAt(d){
+  const a=pts[drawn],b=pts[Math.min(drawn+1,pts.length-1)];
+  const t=b.d>a.d?clamp((d-a.d)/(b.d-a.d),0,1):0;
+  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,up:b.up};
+}
+
+/* ---------- Mikołaj: sam kontur ---------- */
+function shape(path,knock=true){
+  const p=new Path2D(path);
+  if(knock){S.globalCompositeOperation="destination-out";S.fill(p);S.globalCompositeOperation="source-over"}
+  S.stroke(p);
+}
+function limb(a,b,c,w){                 // rękaw jako kontur
+  const p=new Path2D();p.moveTo(a.x,a.y);p.lineTo(b.x,b.y);p.lineTo(c.x,c.y);
+  const lw=S.lineWidth;
+  S.lineWidth=w+lw;S.stroke(p);
+  S.globalCompositeOperation="destination-out";S.lineWidth=w-lw;S.stroke(p);
+  S.globalCompositeOperation="source-over";S.lineWidth=lw;
+}
+const circle=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const SH={x:-19,y:8},ARM=45,HAND={x:-54,y:-64};
+
+function drawSanta(tip){
+  S.setTransform(1,0,0,1,0,0);S.clearRect(0,0,santaCv.width,santaCv.height);
+  S.setTransform(D*k,0,0,D*k,D*body.x,D*body.y);
+  S.strokeStyle=LINE;S.fillStyle="#000";S.lineWidth=2.4;S.lineCap=S.lineJoin="round";
+  // tułów
+  shape("M-16 -8C-34 10 -40 40 -38 70H36C38 40 30 8 14 -8Z");
+  shape("M-39 39C-14 47 14 47 35 39M-39 49C-14 57 14 57 36 49",false);
+  shape("M-12 41H2V56H-12Z");
+  // druga ręka oparta o sanie
+  limb({x:18,y:8},{x:41,y:26},{x:33,y:50},14);
+  shape(circle(32,55,7.5));
+  // głowa
+  shape(circle(-3,-30,18));
+  const sway=Math.sin(time*2.1)*2.5+clamp(-vx*0.05,-9,9);
+  shape(`M-21 -42C-18 -66 2 -76 18 -66C30 -59 ${35+sway} -48 ${37+sway} -36C28 -46 20 -48 15 -42Z`);
+  shape(circle(37+sway,-31,6));
+  shape("M-22 -48C-10 -53 6 -53 16 -48C22 -46 21 -37 15 -38C5 -42 -10 -42 -20 -38C-27 -37 -27 -46 -22 -48Z");
+  // broda, wąsy, nos, oczy
+  shape("M-21 -27C-31 -20 -29 -11 -24 -8C-27 2 -18 8 -12 6C-8 14 4 13 6 6C14 7 19 0 16 -7C22 -12 21 -22 15 -27C9 -21 3 -21 -4 -23C-10 -21 -16 -21 -21 -27Z");
+  shape("M-9 -20C-14 -25 -20 -22 -22 -17C-17 -13 -12 -14 -9 -18C-5 -13 1 -13 5 -17C2 -23 -4 -24 -9 -20Z");
+  shape("M-12 -9C-9 -6 -5 -6 -3 -9",false);
+  shape(circle(-9,-25,3.6));
+  S.fillStyle=LINE;
+  const blink=(time%4.3)<0.13;
+  for(const ex of[-15,-2]){
+    if(blink){S.beginPath();S.moveTo(ex-2,-32);S.lineTo(ex+2,-32);S.stroke()}
+    else{S.beginPath();S.arc(ex,-32,1.8,0,TAU);S.fill()}
+  }
+  // sanie
+  S.fillStyle="#000";
+  shape("M54 60H-40C-46 54 -46 42 -58 38C-64 64 -56 92 -34 92H30C50 92 56 76 54 60Z");
+  shape("M-46 68C-20 72 20 72 47 68M-22 92V103M24 92V103M-56 103H66C80 103 80 87 69 87C62 87 62 95 68 95",false);
+  // ręka z kredą (kinematyka odwrotna: dłoń zawsze trafia w kreskę)
+  const t={x:(tip.x-body.x)/k,y:(tip.y-body.y)/k},h={x:t.x+7,y:t.y+9};
+  const dx=h.x-SH.x,dy=h.y-SH.y,dist=clamp(Math.hypot(dx,dy),12,ARM*2-1),an=Math.atan2(dy,dx);
+  const be=Math.acos(dist/2/ARM),el={x:SH.x+Math.cos(an-be)*ARM,y:SH.y+Math.sin(an-be)*ARM};
+  const wr={x:SH.x+Math.cos(an)*(dist-7),y:SH.y+Math.sin(an)*(dist-7)};
+  limb(SH,el,wr,14);
+  S.lineWidth=4.2;S.beginPath();S.moveTo(h.x,h.y);S.lineTo(t.x,t.y);S.stroke();S.lineWidth=2.4;
+  shape(circle(h.x,h.y,7.5));
+}
+
+/* ---------- tło ---------- */
+function hillY(x){return H*0.92+Math.sin(x/W*5+0.6)*H*0.022+Math.sin(x/W*11)*H*0.007}
+function drawGround(){
+  X.beginPath();X.moveTo(-5,H+5);
+  for(let x=-5;x<=W+12;x+=12)X.lineTo(x,hillY(x));
+  X.lineTo(W+12,H+5);X.closePath();X.fillStyle="#152c4b";X.fill();
+  X.strokeStyle="rgba(244,241,232,.75)";X.lineWidth=2;X.lineJoin=X.lineCap="round";X.stroke();
+  for(const [f,s] of[[.07,1],[.125,.65],[.9,1.1],[.955,.7]]){
+    const x=W*f,y=hillY(x)+3,h=Math.min(H*0.095,W*0.12)*s,w=h*0.36;
+    X.beginPath();X.moveTo(x,y-h);
+    X.lineTo(x+w*.55,y-h*.62);X.lineTo(x+w*.25,y-h*.62);X.lineTo(x+w,y-h*.16);
+    X.lineTo(x-w,y-h*.16);X.lineTo(x-w*.25,y-h*.62);X.lineTo(x-w*.55,y-h*.62);X.closePath();
+    X.moveTo(x,y-h*.16);X.lineTo(x,y);X.stroke();
+  }
+}
+function makeFlake(top){
+  const z=Math.pow(Math.random(),1.8);
+  return{x:Math.random()*(W+80)-40,y:top?-8:Math.random()*H,r:0.8+z*2.9,v:22+z*62,a:0.35+z*0.55,p:Math.random()*TAU,s:0.4+Math.random()*0.9};
+}
+
+function resize(){
+  W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);
+  for(const c of[cv,chalkCv,santaCv]){c.width=W*D;c.height=H*D}
+  C.setTransform(D,0,0,D,0,0);
+  const frac=pts.length?prog/pts[pts.length-1].d:0;
+  layout();
+  if(!pts.length)return;
+  prog=frac*pts[pts.length-1].d;drawn=0;drawTo(prog);
+  pen=penAt(prog);
+  body=doneT?{...rest}:{x:pen.x-HAND.x*k,y:pen.y-HAND.y*k};
+  flakes=Array.from({length:Math.min(420,W*H/4200)*ILOSC_SNIEGU|0},()=>makeFlake(false));
+  stars=Array.from({length:Math.min(90,W*H/14000)|0},(_,i)=>({x:rnd(i+.1)*W,y:rnd(i+.7)*H*.75,r:.5+rnd(i+.4)*.8}));
+}
+function restart(){
+  prog=0;drawn=0;doneT=0;wait=0.9;dust=[];C.clearRect(0,0,W,H);
+  if(!pts.length)return;
+  pen={x:pts[0].x,y:pts[0].y};
+  body={x:W+110*k,y:pen.y-HAND.y*k+H*.12};       // wlatuje z prawej
+}
+
+function frame(ts){
+  const dt=Math.min((ts-last)/1000||0,0.05);last=ts;time+=dt;
+  const end=pts.length?pts[pts.length-1].d:0;
+  let tip,goal;
+  if(!doneT){
+    goal={x:pen.x-HAND.x*k,y:pen.y-HAND.y*k};
+    if(wait>0){ if(Math.hypot(goal.x-body.x,goal.y-body.y)<14*k)wait-=dt*3 }
+    else{
+      prog=Math.min(end,prog+speed*dt);drawTo(prog);pen=penAt(prog);
+      if(!pen.up&&Math.random()<dt*45)
+        dust.push({x:pen.x,y:pen.y,vx:(Math.random()-.5)*22,vy:8+Math.random()*22,l:1,r:.6+Math.random()*1.1});
+      if(prog>=end)doneT=0.001;
+    }
+    tip=pen;
+  }else{
+    doneT+=dt;
+    goal=doneT<0.7?{x:body.x,y:body.y}:rest;
+  }
+  const ox=body.x,e=1-Math.exp(-dt*(doneT||wait>0?2.2:7));
+  body.x+=(goal.x-body.x)*e;body.y+=(goal.y-body.y)*e;
+  if(doneT){                                       // macha na pożegnanie
+    const m=clamp((doneT-.7)/1.2,0,1),w=Math.sin(doneT*5)*15*m;
+    const g={x:body.x+(HAND.x+w)*k,y:body.y+HAND.y*k};
+    pen={x:pen.x+(g.x-pen.x)*Math.min(1,dt*14),y:pen.y+(g.y-pen.y)*Math.min(1,dt*14)};tip=pen;
+  }
+  if(wait>0)tip={x:body.x+HAND.x*k,y:body.y+HAND.y*k};
+  // ręka nie może się rozciągnąć: gdy za daleko, dosuń Mikołaja
+  const hx=tip.x+7*k-(body.x+SH.x*k),hy=tip.y+9*k-(body.y+SH.y*k),hd=Math.hypot(hx,hy),mx=(ARM*2-2)*k;
+  if(hd>mx){body.x+=hx*(1-mx/hd);body.y+=hy*(1-mx/hd)}
+  if(dt)vx+=((body.x-ox)/dt-vx)*Math.min(1,dt*6);
+
+  X.setTransform(D,0,0,D,0,0);X.clearRect(0,0,W,H);
+  X.fillStyle="#dfe8f5";
+  stars.forEach((s,i)=>{X.globalAlpha=.3+.25*Math.sin(time*1.3+i*2);X.beginPath();X.arc(s.x,s.y,s.r,0,TAU);X.fill()});
+  X.globalAlpha=1;
+  drawGround();
+  const snow=near=>{
+    X.fillStyle="#fff";
+    for(const f of flakes){
+      if((f.r>2)!==near)continue;
+      X.globalAlpha=f.a;X.beginPath();X.arc(f.x,f.y,f.r,0,TAU);X.fill();
+    }
+    X.globalAlpha=1;
+  };
+  const wind=Math.sin(time*.23)*14;
+  flakes.forEach((f,i)=>{
+    f.y+=f.v*dt;f.x+=(wind*f.r*.4+Math.sin(time*f.s+f.p)*12)*dt;
+    if(f.y>H+8)flakes[i]=makeFlake(true);
+    if(f.x<-45)f.x=W+40;else if(f.x>W+45)f.x=-40;
+  });
+  snow(false);
+  X.drawImage(chalkCv,0,0,W,H);
+  X.fillStyle="#fffdf5";
+  dust=dust.filter(d=>(d.l-=dt*.8)>0);
+  for(const d of dust){d.x+=d.vx*dt;d.y+=d.vy*dt;X.globalAlpha=d.l*.7;X.fillRect(d.x,d.y,d.r,d.r)}
+  X.globalAlpha=1;
+  if(tip){drawSanta(tip);X.drawImage(santaCv,0,0,W,H)}
+  snow(true);
+  if(doneT>1&&logo.complete){                     // logo pojawia się po życzeniach
+    X.globalAlpha=clamp((doneT-1)/1.6,0,1);
+    const b=logoBox,z=b.h*0.42/NAPIS.cap;
+    X.drawImage(logo,b.x,b.y,b.h,b.h);
+    X.save();X.translate(b.x+b.h*1.28,b.y+b.h*0.71);X.scale(z,z);X.fillStyle="#fff";X.fill(napis);X.restore();
+    X.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener("resize",resize);
+cv.addEventListener("click",restart);
+resize();restart();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
